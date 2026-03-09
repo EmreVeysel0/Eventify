@@ -1,0 +1,23 @@
+@{
+    ViewBag.DarkNav = false;
+}
+
+<h2>Вход</h2>
+
+<div class="admin-card">
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <form method="post" action="/Account/Login">
+        @Html.AntiForgeryToken()
+        <input class="form-control" name="username" placeholder="Потребителско име" required>
+        <input type="password" class="form-control" name="password" placeholder="Парола" required>
+        <button type="submit" class="btn-save">Влез</button>
+    </form>
+
+    <p style="margin-top:14px;font-size:0.88rem;color:#666">
+        Нямате акаунт? <a href="/Account/Register">Регистрирайте се</a>
+    </p>
+</div>

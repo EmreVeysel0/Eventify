@@ -1,0 +1,22 @@
+@model Eventify.Models.Event
+@{
+    ViewBag.DarkNav = true;
+}
+
+<h2>Създай събитие</h2>
+
+<div class="admin-card">
+    <form method="post" action="/Admin/Create">
+        @Html.AntiForgeryToken()
+
+        <input class="form-control" name="Name" placeholder="Име" value="@Model?.Name" required>
+        <textarea class="form-control" name="Description" placeholder="Описание">@Model?.Description</textarea>
+        <input type="date" class="form-control" name="Date" value="@Model?.Date.ToString("yyyy-MM-dd")" required>
+        <input type="number" step="0.01" class="form-control" name="Price" placeholder="Цена (лв.)" value="@Model?.Price" required>
+        <input type="number" class="form-control" name="TotalTickets" placeholder="Брой билети" value="@Model?.TotalTickets" required>
+
+        <button type="submit" class="btn-save">Запази</button>
+    </form>
+</div>
+
+

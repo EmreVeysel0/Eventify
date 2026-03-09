@@ -1,0 +1,41 @@
+@model IEnumerable<Eventify.Models.Ticket>
+@{
+    ViewBag.DarkNav = true;
+}
+
+<h2>Продадени билети</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Няма продадени билети.</p>
+}
+else
+{
+    <table class="tickets-table">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Event</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.User?.UserName</td>
+                    <td>@t.Event?.Name</td>
+                    <td>@t.PurchasedOn.ToString("dd.MM.yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="mt-4">
+    <h4>Всички събития</h4>
+    <!-- link back to manage events -->
+    <a href="/Admin/Create" class="btn-outline-details" style="display:inline-block;width:auto;padding:8px 20px;margin-top:8px">
+        + Добави ново събитие
+    </a>
+</div>

@@ -1,0 +1,32 @@
+@model Eventify.Models.Event
+@{
+    ViewBag.DarkNav = true;
+}
+
+<h2>@Model.Name</h2>
+<p class="detail-desc">@Model.Description</p>
+
+<div class="detail-list">
+    <div class="item">Дата: @Model.Date.ToString("dd.MM.yyyy")</div>
+    <div class="item">Цена: @Model.Price лв.</div>
+    <div class="item">Налични билети: @Model.AvailableTickets</div>
+</div>
+
+@if (User.IsInRole("User"))
+{
+    if (Model.AvailableTickets > 0)
+    {
+        <form method="post" action="/Events/Buy/@Model.Id">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn-buy">Купи билет</button>
+        </form>
+    }
+    else
+    {
+        <button class="btn-buy" disabled style="opacity:0.5;cursor:not-allowed">Няма налични билети</button>
+    }
+}
+else if (!User.Identity!.IsAuthenticated)
+{
+    <a href="/Account/Login" class="btn-buy" style="text-decoration:none;display:inline-block">Влез, за да купиш билет</a>
+}

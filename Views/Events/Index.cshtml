@@ -1,0 +1,26 @@
+@model IEnumerable<Eventify.Models.Event>
+@{
+    ViewBag.DarkNav = false;
+}
+
+<h2>Предстоящи събития</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Няма добавени събития.</p>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var ev in Model)
+        {
+            <div class="col-md-4 col-sm-6">
+                <div class="event-card">
+                    <h5>@ev.Name</h5>
+                    <p>@ev.Description</p>
+                    <a href="/Events/Details/@ev.Id" class="btn-outline-details">Детайли</a>
+                </div>
+            </div>
+        }
+    </div>
+}

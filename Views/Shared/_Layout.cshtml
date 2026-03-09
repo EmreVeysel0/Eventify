@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Eventify</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/site.css" rel="stylesheet">
+</head>
+<body>
+
+    @{
+        bool isDark = ViewBag.DarkNav == true;
+    }
+
+    <nav class="navbar navbar-expand-lg @(isDark ? "navbar-dark-custom" : "navbar-blue")">
+        <div class="container">
+            <a class="navbar-brand" href="/">Eventify</a>
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="/Events">Events</a></li>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item"><a class="nav-link" href="/Admin/Create">Admin</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Admin/Tickets">Билети</a></li>
+                    }
+                    <li class="nav-item">
+                        <form method="post" action="/Account/Logout" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="nav-link btn btn-link" style="color:inherit;padding:4px 12px">
+                                Изход (@User.Identity.Name)
+                            </button>
+                        </form>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item"><a class="nav-link" href="/Account/Login">Вход</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Account/Register">Регистрация</a></li>
+                }
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page-main">
+        <div class="container my-4">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Eventify</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
